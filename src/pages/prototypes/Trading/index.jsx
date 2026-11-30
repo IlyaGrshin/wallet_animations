@@ -2,7 +2,7 @@ import Text from "../../../components/Text"
 import Page from "../../../components/Page"
 import SectionList from "../../../components/SectionList"
 
-import AssetHeatmap from "./components/AssetHeatmap"
+import MarketHeatmap from "./components/MarketHeatmap"
 import AssetList from "./components/AssetList"
 
 import useAssets from "../../../hooks/useAssets"
@@ -25,7 +25,7 @@ function Trading() {
     return (
         <Page>
             <SectionList>
-                <AssetHeatmap />
+                <MarketHeatmap />
                 <AssetList />
             </SectionList>
         </Page>
