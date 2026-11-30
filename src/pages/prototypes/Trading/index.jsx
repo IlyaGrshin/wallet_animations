@@ -3,6 +3,7 @@ import Page from "../../../components/Page"
 import SectionList from "../../../components/SectionList"
 
 import MarketHeatmap from "./components/MarketHeatmap"
+import EarningsCalendar from "./components/EarningsCalendar"
 import AssetList from "./components/AssetList"
 
 import useAssets from "../../../hooks/useAssets"
@@ -26,6 +27,7 @@ function Trading() {
         <Page>
             <SectionList>
                 <MarketHeatmap />
+                <EarningsCalendar />
                 <AssetList />
             </SectionList>
         </Page>
