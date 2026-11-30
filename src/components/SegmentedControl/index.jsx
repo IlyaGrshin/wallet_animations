@@ -1,5 +1,6 @@
 import { useState } from "react"
 import PropTypes from "prop-types"
+import cx from "clsx"
 import { useColorScheme } from "../../hooks/useColorScheme"
 import Text from "../Text"
 
@@ -11,6 +12,8 @@ import * as styles from "./SegmentedControl.module.scss"
  * @param {Array<import("react").ReactNode>} props.segments Labels, one per segment.
  * @param {number} [props.defaultIndex=0]
  * @param {(index: number) => void} [props.onChange]
+ * @param {"regular"|"small"} [props.size="regular"] Small hugs its labels at
+ * the Tabs pill metrics (~30px), to sit in a section header row.
  * @example
  * <SegmentedControl segments={["Day", "Week", "Month"]} onChange={setRange} />
  */
@@ -18,6 +21,7 @@ const SegmentedControl = ({
     segments,
     onChange,
     defaultIndex = 0,
+    size = "regular",
     colorScheme: forceColorScheme,
     ...props
 }) => {
@@ -31,7 +35,7 @@ const SegmentedControl = ({
 
     return (
         <div
-            className={styles.root}
+            className={cx(styles.root, size === "small" && styles.small)}
             data-color-scheme={colorScheme}
             {...props}
         >
@@ -70,6 +74,7 @@ SegmentedControl.propTypes = {
     segments: PropTypes.array.isRequired,
     onChange: PropTypes.func,
     defaultIndex: PropTypes.number,
+    size: PropTypes.oneOf(["regular", "small"]),
     colorScheme: PropTypes.string,
 }
 export default SegmentedControl

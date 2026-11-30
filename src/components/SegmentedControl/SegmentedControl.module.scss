@@ -31,8 +31,11 @@
         }
     }
 
+    // Explicit top: a grid track (the small size) would otherwise drop the
+    // static position onto the padding edge instead of the inset.
     .activeIndicator {
         position: absolute;
+        top: var(--track-inset);
         left: 0;
         height: calc(100% - var(--track-inset) * 2);
         margin-inline: var(--track-inset);
@@ -44,5 +47,27 @@
             background-color 0.2s ease;
         z-index: 0;
         will-change: transform;
+    }
+
+    // Header-row size, on the Tabs pill metrics: 12px side padding, ~30px
+    // tall, width hugging the labels. Equal grid columns keep the
+    // indicator math (1/n of the track) valid. Skin selectors repeat so
+    // they outrank the per-skin regular values above.
+    &.small {
+        display: inline-grid;
+        grid-auto-columns: 1fr;
+        grid-auto-flow: column;
+        width: auto;
+
+        &,
+        :global(body.apple) & {
+            --track-inset: 2px;
+            --track-radius: 16px;
+        }
+
+        .segment,
+        :global(body.material) & .segment {
+            padding: 4px 12px;
+        }
     }
 }
