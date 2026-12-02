@@ -1,19 +1,56 @@
-// Query container for the tiles' cqw font sizes; clips the flat tiles to
-// the section radius so the block reads as one rounded card.
+// Title on the leading edge, market switch on the trailing one; the switch
+// takes the header's inline padding so it lines up with the map edge.
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    > :first-child {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+// The small control hugs its labels; keep it from stretching in the row.
+.switcher {
+    flex: none;
+}
+
+// Rounded window the maps slide through on a market switch, like Tabs
+// content inside its card. Radii mirror SectionList; non-native engines get
+// the squircle from useSquircleClip (index.jsx). Positioned so the clip
+// also catches TabContent's exiting layer, which popLayout takes absolute.
+.viewport {
+    position: relative;
+    overflow: hidden;
+
+    :global(body.apple) & {
+        border-radius: 26px;
+
+        @supports (corner-shape: superellipse(1.5)) {
+            border-radius: 34px;
+            corner-shape: superellipse(1.5);
+        }
+    }
+
+    :global(body.material) & {
+        border-radius: 16px;
+
+        @supports (corner-shape: superellipse(1.5)) {
+            border-radius: 21px;
+            corner-shape: superellipse(1.5);
+        }
+    }
+}
+
+// Query container for the tiles' cqw font sizes; its own clip trims the
+// bleeding edge tiles flush with the map.
 .map {
     container-type: inline-size;
     position: relative;
     overflow: hidden;
     aspect-ratio: 1074 / 743;
-
-    :global(body.material) & {
-        margin: 4px 12px 12px;
-        border-radius: 12px;
-    }
-}
-
-:global(body.apple) section.transparentSection div:has(> .map) {
-    background-color: transparent;
 }
 
 // Bleed by one tile-border width: the outer transparent borders fall
