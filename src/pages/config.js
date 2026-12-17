@@ -278,6 +278,12 @@ const config = [
                 ),
             },
             {
+                title: "Transfer Preview",
+                component: lazyWithPreload(
+                    () => import("./prototypes/TransferPreview")
+                ),
+            },
+            {
                 title: "Background Tests",
                 component: lazyWithPreload(
                     () => import("./prototypes/ColorChanging")
