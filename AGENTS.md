@@ -19,7 +19,7 @@
 yarn dev          # Vite dev server
 yarn build        # Production build
 yarn lint         # JS + SCSS lint — MUST run before declaring task done
-yarn lint:js      # ESLint only
+yarn lint:js      # oxlint only
 yarn lint:scss    # Stylelint only
 ```
 

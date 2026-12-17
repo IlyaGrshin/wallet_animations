@@ -12,7 +12,7 @@ export default function VirtualStack({ count, estimateSize, gap, children }) {
     const listRef = useRef(null)
     const { scrollEl, listOffset } = useScrollMargin(listRef)
 
-    // eslint-disable-next-line react-hooks/incompatible-library
+    // oxlint-disable-next-line react-compiler/incompatible-library
     const virtualizer = useVirtualizer({
         count,
         getScrollElement: () => scrollEl,
