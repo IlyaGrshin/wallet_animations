@@ -103,19 +103,6 @@
     background: var(--accent);
 }
 
-.coinGlyph {
-    position: absolute;
-    top: 26.75%;
-    left: 18.5%;
-    width: 63%;
-    height: 52.5%;
-
-    // The sparkle is cut in the accent, not a hole
-    path:last-child {
-        fill: var(--accent);
-    }
-}
-
 .coinIcon {
     position: absolute;
     inset: 0;

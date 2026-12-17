@@ -1,11 +1,11 @@
 import PropTypes from "prop-types"
 import cx from "clsx"
 
+import Text from "../../../components/Text"
 import { useRedactionClassName, waveRef } from "../../../components/Skeleton"
 import { useAccentColor } from "../../../hooks/useAccentColor"
 
 import TransferCard from "./TransferCard"
-import Tile from "./Tile"
 
 import * as styles from "./TransferPreview.module.scss"
 
@@ -27,7 +27,7 @@ export default function AssetPreview({ asset }) {
     const placeholder = useRedactionClassName(true)
 
     return (
-        <Tile caption={asset ? `${asset.name} · ${hex ?? "…"}` : "…"}>
+        <div className={styles.tile}>
             {asset && hex ? (
                 <TransferCard
                     amount={coins.format(FIAT / asset.current_price)}
@@ -44,7 +44,12 @@ export default function AssetPreview({ asset }) {
                     />
                 </div>
             )}
-        </Tile>
+            <div className={styles.caption}>
+                <Text variant="subheadline2" weight="medium">
+                    {asset ? `${asset.name} · ${hex ?? "…"}` : "…"}
+                </Text>
+            </div>
+        </div>
     )
 }
 

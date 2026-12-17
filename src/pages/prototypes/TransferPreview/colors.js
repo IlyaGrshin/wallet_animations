@@ -4,8 +4,6 @@ import {
     shiftOklch,
 } from "../../../components/Gradient/color"
 
-export const DEFAULT_ACCENT = "#30a1f5"
-
 // The Figma card lights the accent with blend modes: two accent glows at
 // plus-lighter (40% and 32%) under black at soft-light 80%. Worked through
 // for #30a1f5 that gives the base #1172ed and glow peaks #1cccff and #19b8ff;

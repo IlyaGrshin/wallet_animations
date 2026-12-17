@@ -2,10 +2,9 @@ import PropTypes from "prop-types"
 
 import FitText from "../../../components/FitText"
 
-import CoinGlyph from "./assets/gram-coin.svg?react"
 import logo from "./assets/logo.svg"
 
-import { DEFAULT_ACCENT, cardColors } from "./colors"
+import { cardColors } from "./colors"
 
 import * as styles from "./TransferPreview.module.scss"
 
@@ -16,15 +15,8 @@ const AMOUNT_ROW_SHARE = 220 / 252
 // The picture a transfer shows in a Telegram message (Figma 1744:2438): the
 // amount on the coin, its value in dollars below. Drawn at 252 x 157.5 and
 // scaled to the width of its container, like an image would be. Every color
-// on it comes from `accent` (see colors.js); `icon` swaps the Gram coin for
-// another asset's logo.
-export default function TransferCard({
-    amount,
-    fiat,
-    accent = DEFAULT_ACCENT,
-    icon,
-    currency = "Gram",
-}) {
+// on it comes from `accent` (see colors.js); `icon` is the asset's logo.
+export default function TransferCard({ amount, fiat, accent, icon, currency }) {
     return (
         <div className={styles.frame}>
             <div
@@ -44,18 +36,7 @@ export default function TransferCard({
                     fill={AMOUNT_ROW_SHARE}
                 >
                     <span className={styles.coin}>
-                        {icon ? (
-                            <img
-                                className={styles.coinIcon}
-                                src={icon}
-                                alt=""
-                            />
-                        ) : (
-                            <CoinGlyph
-                                className={styles.coinGlyph}
-                                aria-hidden="true"
-                            />
-                        )}
+                        <img className={styles.coinIcon} src={icon} alt="" />
                     </span>
                     <span className={styles.amount}>
                         {THIN_SPACE}
@@ -72,7 +53,7 @@ export default function TransferCard({
 TransferCard.propTypes = {
     amount: PropTypes.string.isRequired,
     fiat: PropTypes.string.isRequired,
-    accent: PropTypes.string,
-    icon: PropTypes.string,
-    currency: PropTypes.string,
+    accent: PropTypes.string.isRequired,
+    icon: PropTypes.string.isRequired,
+    currency: PropTypes.string.isRequired,
 }
