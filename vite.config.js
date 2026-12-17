@@ -32,9 +32,8 @@ export default defineConfig(({ command, mode }) => ({
       checker({
         overlay: { initialIsOpen: false },
         typescript: true,
-        eslint: {
-          useFlatConfig: true,
-          lintCommand: "eslint 'src/**/*.{js,jsx,ts,tsx}'"
+        oxlint: {
+          lintCommand: 'oxlint src'
         },
         stylelint: {
           lintCommand: "stylelint 'src/**/*.scss'"
