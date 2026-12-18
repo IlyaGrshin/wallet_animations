@@ -30,6 +30,15 @@ const SegmentedControlShowcase = () => (
                         />
                     </div>
                 </SectionList.Item>
+
+                <SectionList.Item header="Small">
+                    <div style={{ padding: "12px var(--side-padding)" }}>
+                        <SegmentedControl
+                            segments={["Crypto", "Stocks"]}
+                            size="small"
+                        />
+                    </div>
+                </SectionList.Item>
             </SectionList>
         </Page>
     </>
