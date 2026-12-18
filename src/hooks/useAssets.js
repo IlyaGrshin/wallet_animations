@@ -137,18 +137,25 @@ const flush = () => {
     publish()
 }
 
+// One scanner request, rows mapped like the feed's. `overrides` replace
+// fields of the default request (a filter, a range).
+export const scanCoins = async (overrides = {}) => {
+    // No Content-Type header on purpose: the scanner's preflight rejects
+    // it, while a bare POST is a CORS simple request and the server parses
+    // the JSON body regardless.
+    const response = await fetch(ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify({ ...REQUEST, ...overrides }),
+    })
+    const { data } = await response.json()
+    return mapRows(data)
+}
+
 const refresh = async () => {
     try {
-        // No Content-Type header on purpose: the scanner's preflight
-        // rejects it, while a bare POST is a CORS simple request and the
-        // server parses the JSON body regardless.
-        const response = await fetch(ENDPOINT, {
-            method: "POST",
-            body: JSON.stringify(REQUEST),
-        })
-        const { data } = await response.json()
+        const rows = await scanCoins()
         if (!scannerTimer) return
-        base = mapRows(data)
+        base = rows
         baseAt = Date.now()
         ensureStream()
         publish()
