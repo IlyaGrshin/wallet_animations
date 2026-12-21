@@ -5,16 +5,15 @@ prototype flows. Built as a Vite single-page app — no SSR, no Next.js.
 
 ## Stack
 
-- **Vite 7** SPA, **React 19** with the **React Compiler** (auto-memoization)
+- **Vite 8** SPA, **React 19** with the **React Compiler** (auto-memoization)
 - **wouter** routing in hash mode (`useHashLocation`) — required inside the
   Telegram WebView
 - **SCSS Modules** (`<Name>.module.scss`)
-- **motion v12** (framer-motion-compatible), **lottie-react**, **calligraph**,
-  **spoiled**, **markdown-to-jsx**
+- **motion** (`motion/react`), **calligraph**, **markdown-to-jsx**
 - Telegram Web App via the internal `@lib/twa` wrapper (never import
   `@twa-dev/sdk` directly)
 - Type checking via **PropTypes**
-- Package manager: **Yarn 4** (`yarn@4.5.3`)
+- Package manager: **Yarn 4** (`yarn@4.18.0`)
 
 ## Quick start
 
@@ -23,7 +22,7 @@ yarn install
 yarn dev        # http://localhost:3000
 ```
 
-Node 20+ is required (Vite 7).
+Node 20.19+ or 22.12+ is required (Vite 8).
 
 ## Environment
 
@@ -39,19 +38,19 @@ configure the base path through `vite.config.js` instead.
 
 | Command | Description |
 | --- | --- |
-| `yarn dev` | Vite dev server on port 3000 (entry: `src/index.js`) |
+| `yarn dev` | Vite dev server on port 3000 (entry: `src/index.jsx`) |
 | `yarn build` | Production build into `build/` |
 | `yarn preview` | Preview the production build locally |
 | `yarn lint` | Lint JS + SCSS — run before declaring a task done |
-| `yarn lint:js` | ESLint only |
+| `yarn lint:js` | oxlint only |
 | `yarn lint:scss` | Stylelint only |
 | `yarn format` | Prettier write over `src/` |
 | `yarn screenshot:story` | Render story screenshots (`scripts/screenshot-story.js`) |
 
 ## Project layout
 
-- `src/components/<Name>/` — `index.js` (default export) +
-  `<Name>.module.scss` + optional `*.showcase.js`
+- `src/components/<Name>/` — `index.jsx` (default export) +
+  `<Name>.module.scss` + optional `*.showcase.jsx`
 - `src/pages/config.js` — single config that drives both routing and the
   catalog; adding a page = a component plus one entry here
 - `src/pages/prototypes/` — full app prototypes (Wallet, Onboarding,
@@ -73,13 +72,13 @@ from `var(--tg-theme-*)`, so light and dark both work.
 
 ## Build configuration
 
-- Code splitting into `react`, `react-vendors`, `vendors` and app chunks
+- Code splitting: a pinned `react` chunk; everything else splits per usage point
 - SVG imported as React components via `?react` (`vite-plugin-svgr`):
   ```js
   import Icon from './icon.svg?react';
   ```
-- `babel.config.js` enables the React Compiler and strips PropTypes in
-  production
+- Babel, configured in `vite.config.js`, runs the React Compiler and strips
+  PropTypes in production
 - Bundle stats reported to RelativeCI in CI
 
 ## Conventions
