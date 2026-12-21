@@ -121,7 +121,7 @@ Managed by [`skills`](https://github.com/vercel-labs/skills). Run `npx skills up
 | `vercel-react-best-practices` | React perf, bundle size, data fetching | **Vite SPA: ignore `server-*`, `async-api-routes`, `async-suspense-boundaries`, `client-swr-*`, `rendering-hydration-*` rules — Next/RSC** |
 | `vercel-react-view-transitions` | route / view transitions, `<ViewTransition>` | skip Next.js-specific bits |
 | `vercel-composition-patterns` | boolean-prop refactors, compound components | |
-| `web-design-guidelines` | "review my UI", a11y audits, explicit review requests | **action-style — fetches rules at runtime, NOT auto-loaded when writing new code.** For day-to-day a11y/forms/UX, rely on baseline knowledge + this skill on demand |
+| `web-design-guidelines` | "review my UI", a11y audits, explicit review requests | **action-style — reads its bundled rules, not auto-loaded when writing new code.** For day-to-day a11y/forms/UX, rely on baseline knowledge + this skill on demand |
 
 ```bash
 npx skills add <repo>      # add a skill
