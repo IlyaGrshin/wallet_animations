@@ -6,11 +6,11 @@
 
 ## Stack
 
-- **Vite 7** SPA · **React 19** + **React Compiler** (auto-memoization)
+- **Vite 8** SPA · **React 19** + **React Compiler** (auto-memoization)
 - **wouter** with `useHashLocation` (`src/router/`)
 - **SCSS Modules** (`<Name>.module.scss`) · **clsx** for conditional classNames
-- **motion v12** (framer-motion-compatible) · **lottie-react** · **calligraph** · **spoiled**
-- **Telegram Web App** via internal `@lib/twa` wrapper (`src/lib/twa.js`)
+- **motion** (import from `motion/react` or `motion/react-m`) · **calligraph**
+- **Telegram Web App** via internal `@lib/twa` wrapper (`src/lib/twa/`)
 - Type checking: **PropTypes** · Package manager: **yarn**
 
 ## Common commands
@@ -18,19 +18,19 @@
 ```bash
 yarn dev          # Vite dev server
 yarn build        # Production build
-yarn lint         # JS + SCSS lint — MUST run before declaring task done
+yarn lint         # JS + SCSS lint
 yarn lint:js      # oxlint only
 yarn lint:scss    # Stylelint only
 ```
 
 ## Project layout
 
-- `src/components/<Name>/` — `index.js` (default export) + `<Name>.module.scss` + optional `*.showcase.js`
+- `src/components/<Name>/` — `index.jsx` (default export) + `<Name>.module.scss` + optional `*.showcase.jsx`
 - `src/pages/config.js` — single config drives **routing and catalog**. Adding a page = component + one entry here
 - `src/pages/prototypes/` — full app prototypes (Navigation, Onboarding, Trading…)
 - `src/pages/showcases/` — TWA SDK demos (NavigationBar, BottomBar)
 - `src/router/` — config-driven routing with lazy loading
-- `src/lib/twa.js` — wrapper around Telegram WebApp; never import `@twa-dev/sdk` directly
+- `src/lib/twa/` — wrapper around Telegram WebApp; never import `@twa-dev/sdk` directly
 
 ## Critical rules
 
@@ -44,12 +44,12 @@ yarn lint:scss    # Stylelint only
 8. **SCSS Modules only** — no global CSS, no Tailwind. Documented exceptions: `src/utils/viewTransition.scss` (needs `::view-transition-*` pseudos at root), `src/components/Text/{AppleText,MaterialText}/*.scss` (needs `body.apple [variant=…]` selectors), `src/index.css` (root resets / theme vars). Do not add new globals.
 9. Animate `transform` / `opacity` / `filter` / `clip-path` only — never `width` / `height` / `top` / `left`
 10. Never `transition: all` — list properties explicitly
-11. NEVER create markdown files unless explicitly asked
-12. NEVER use emojis in code, comments, commits, or agent replies
+11. Do not create markdown files unless explicitly asked
+12. No emojis in code, comments, commits, or agent replies
 
 ## Components
 
-- Each component in its own folder; `index.js` does `export default`
+- Each component in its own folder; `index.jsx` does `export default`
 - PropTypes for every prop on exported components
 - When overriding `<Text>` color, set the color on the **wrapping element** (CSS inheritance), not as a `style` on `<Text>` itself — `[variant]` selectors already inherit
 - Inline platform-specific `<Text>` props at the call site as object literals; do not hoist them to module-level constants
@@ -80,7 +80,7 @@ import cx from "clsx"
 ## Telegram Web App
 
 - Use `@lib/twa` wrapper — never `@twa-dev/sdk` directly
-- Respect the patched `WebApp.BackButton` behavior wired in `App.js`
+- Respect the patched `WebApp.BackButton` behavior wired in `App.jsx`
 - Full-bleed layouts use `env(safe-area-inset-*)` and `var(--tg-content-safe-area-inset-top)`
 - `<meta name="theme-color">` matches page background; `color-scheme: dark` on `<html>` for dark themes
 - Apply globally: `user-select: none` (except `<input>`/`<textarea>`), `touch-action: manipulation` (prevents double-tap zoom delay), `-webkit-tap-highlight-color` set intentionally to match design
@@ -104,12 +104,12 @@ import cx from "clsx"
   - **hover**: `ease` 200ms
   - avoid `ease-in` — makes UI feel slow
 - **Glass + scale flicker:** when scaling a `GlassContainer`, Safari drops the backdrop-filter mid-animation. Skip the wrapper and put `backdrop-filter` directly on the scaled element
-- **Lottie:** use `lottieRef` to control playback, never re-mount to restart
+- **Tab icons:** SMIL SVGs generated from Lottie JSON by `yarn icons:lottie`; control playback through the player in `src/components/TabBar/components/AnimatedIcon/player.js`, never re-mount to restart
 - **`PageTransition`** wraps every route and orchestrates page-level animations; do not add competing route-level transitions inside pages
 
 ## Showcases
 
-- Co-locate as `<Component>.showcase.js` next to the component
+- Co-locate as `<Component>.showcase.jsx` next to the component
 - `src/pages/CatalogPage/` auto-generates from `src/pages/config.js` — adding to one is enough
 
 ## Installed skills (Claude Code, trigger-loaded)
@@ -121,7 +121,7 @@ Managed by [`skills`](https://github.com/vercel-labs/skills). Run `npx skills up
 | `vercel-react-best-practices` | React perf, bundle size, data fetching | **Vite SPA: ignore `server-*`, `async-api-routes`, `async-suspense-boundaries`, `client-swr-*`, `rendering-hydration-*` rules — Next/RSC** |
 | `vercel-react-view-transitions` | route / view transitions, `<ViewTransition>` | skip Next.js-specific bits |
 | `vercel-composition-patterns` | boolean-prop refactors, compound components | |
-| `web-design-guidelines` | "review my UI", a11y audits, explicit review requests | **action-style — fetches rules at runtime, NOT auto-loaded when writing new code.** For day-to-day a11y/forms/UX, rely on baseline knowledge + this skill on demand |
+| `web-design-guidelines` | "review my UI", a11y audits, explicit review requests | **action-style — reads its bundled rules, not auto-loaded when writing new code.** For day-to-day a11y/forms/UX, rely on baseline knowledge + this skill on demand |
 
 ```bash
 npx skills add <repo>      # add a skill
