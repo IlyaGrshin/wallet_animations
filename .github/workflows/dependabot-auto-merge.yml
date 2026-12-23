@@ -3,60 +3,97 @@ name: Dependabot auto-merge
 on: pull_request
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  auto-merge:
+  # Dependabot never dedupes the lockfile, which trips the blocking
+  # `yarn dedupe --check` in Build & RelativeCI. Self-heal the branch first.
+  # Runs for every ecosystem: it is a no-op when there is nothing to dedupe.
+  dedupe:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      update-type: ${{ steps.meta.outputs.update-type }}
+      sha: ${{ steps.dedupe.outputs.sha }}
     steps:
       - name: Fetch Dependabot metadata
         id: meta
         uses: dependabot/fetch-metadata@v3
 
-      # Dependabot never dedupes the lockfile, which trips the blocking
-      # `yarn dedupe --check` in Build & RelativeCI. Self-heal the branch so the
-      # check passes and the merged result stays clean. main has no branch
-      # protection, so pushing with GITHUB_TOKEN is enough (no PAT needed); it
-      # also won't re-trigger this workflow, so there is no dedupe loop.
       # Check out the immutable head SHA (not head.ref) to avoid ref injection;
       # the branch name is only used, env-quoted, in the push refspec.
-      - name: Checkout PR branch
-        if: steps.meta.outputs.package-ecosystem == 'npm'
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
-      - if: steps.meta.outputs.package-ecosystem == 'npm'
-        run: corepack enable
+      - run: corepack enable
 
-      - name: Setup Node
-        if: steps.meta.outputs.package-ecosystem == 'npm'
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'yarn'
 
       - name: Dedupe lockfile and push if changed
-        if: steps.meta.outputs.package-ecosystem == 'npm'
+        id: dedupe
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          yarn install --immutable
-          yarn dedupe
+          yarn dedupe --mode=skip-build
           if ! git diff --quiet -- yarn.lock; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'chore(deps): yarn dedupe' -- yarn.lock
             git push origin "HEAD:$HEAD_REF"
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Enable auto-merge for minor and patch updates
-        if: >-
-          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
-          steps.meta.outputs.update-type == 'version-update:semver-minor'
-        run: gh pr merge --auto --squash "$PR_URL"
+  # A push made with GITHUB_TOKEN does not trigger Build & RelativeCI, so check
+  # the deduped commit here. Separate job: updated dependencies execute during
+  # lint and build, and must not see a token that can write to the repo.
+  verify:
+    needs: dedupe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.dedupe.outputs.sha }}
+          persist-credentials: false
+
+      - run: corepack enable
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'yarn'
+
+      - run: yarn install --immutable
         env:
+          YARN_ENABLE_HARDENED_MODE: '1'
+
+      - run: yarn dedupe --check
+
+      - run: yarn lint
+
+      - run: yarn build
+
+  # main has no required checks, so `gh pr merge --auto` would merge at once.
+  # Merge directly instead, and only the exact commit that was verified.
+  merge:
+    needs: [dedupe, verify]
+    if: >-
+      needs.dedupe.outputs.update-type == 'version-update:semver-patch' ||
+      needs.dedupe.outputs.update-type == 'version-update:semver-minor'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge minor and patch updates
+        run: gh pr merge --squash --match-head-commit "$SHA" "$PR_URL"
+        env:
+          SHA: ${{ needs.dedupe.outputs.sha }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
