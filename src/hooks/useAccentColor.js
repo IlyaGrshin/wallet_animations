@@ -2,6 +2,7 @@ import { getColor } from "colorthief"
 import { useEffect, useRef, useState } from "react"
 
 import { normalizeHex } from "../utils/common"
+import { hexToOklch, hueTurn } from "../components/Gradient/color"
 
 const CACHE_MAX = 200
 const colorCache = new Map()
@@ -85,19 +86,82 @@ const extractFromBlobMainThread = async (blob, quality) => {
     }
 }
 
-const extractSvgAccent = (text) => {
-    const fills = text
-        .matchAll(/(?:fill|stroke)=(?:"|')([^"']+)(?:"|')/g)
-        .map((m) => m[1])
-        .filter((c) => c !== "none" && !c.startsWith("url("))
-        .toArray()
+// A logo's brand color is its most vivid hue, not its most frequent paint:
+// many draw a white glyph or a black disc more often than the color itself.
+// A gradient counts by its middle stops: a multi-hue sweep reads as its
+// center, not its ends. Near-white and near-black paints are skipped.
+// Logos shade that hue light to dark, so of the paints close to the most
+// vivid one the mid-tone wins. A logo with no vivid paint at all falls back
+// to its most frequent one.
+const VIVID_CHROMA = 0.04
+const MIN_L = 0.2
+const MAX_L = 0.95
+const SAME_HUE = 20
+const SAME_CHROMA = 0.7
+const MID_L = 0.65
 
-    if (!fills.length) return null
+const attr = (tag, name) =>
+    tag.match(new RegExp(`\\s${name}=(?:"|')([^"']+)(?:"|')`))?.[1]
+
+const parseOffset = (value = "0") =>
+    value.endsWith("%") ? parseFloat(value) / 100 : parseFloat(value)
+
+// The stops of each gradient that sit closest to its middle
+const middleStops = (text) =>
+    text
+        .matchAll(/<(linear|radial)Gradient[\s\S]*?<\/\1Gradient>/g)
+        .flatMap(([gradient]) => {
+            const stops = gradient
+                .matchAll(/<stop\b[^>]*>/g)
+                .map(([tag]) => ({
+                    color: attr(tag, "stop-color"),
+                    gap: Math.abs(parseOffset(attr(tag, "offset")) - 0.5),
+                }))
+                .filter(({ color }) => color)
+                .toArray()
+            const closest = Math.min(...stops.map(({ gap }) => gap))
+            return stops
+                .filter(({ gap }) => gap - closest < 0.01)
+                .map(({ color }) => color)
+        })
+
+const extractSvgAccent = (text) => {
+    const paints = [
+        ...text
+            .matchAll(/(?:fill|stroke)=(?:"|')([^"']+)(?:"|')/g)
+            .map((m) => m[1]),
+        ...middleStops(text),
+    ]
+        .filter(
+            (c) => c !== "none" && c !== "currentColor" && !c.startsWith("url(")
+        )
+        .map(normalizeHex)
+
+    if (!paints.length) return null
+
+    const vivid = paints
+        .map((hex) => {
+            const [l, c, h] = hexToOklch(hex)
+            return { hex, l, c, h }
+        })
+        .filter(({ l, c }) => l >= MIN_L && l <= MAX_L && c >= VIVID_CHROMA)
+        .toSorted((a, b) => b.c - a.c)
+    if (vivid.length) {
+        const [top] = vivid
+        return vivid
+            .filter(
+                ({ c, h }) =>
+                    c >= top.c * SAME_CHROMA &&
+                    Math.abs(hueTurn(h, top.h)) <= SAME_HUE
+            )
+            .toSorted(
+                (a, b) => Math.abs(a.l - MID_L) - Math.abs(b.l - MID_L)
+            )[0].hex
+    }
 
     const freq = {}
-    fills.forEach((c) => (freq[c] = (freq[c] || 0) + 1))
-    const accent = Object.entries(freq).toSorted((a, b) => b[1] - a[1])[0][0]
-    return normalizeHex(accent)
+    paints.forEach((c) => (freq[c] = (freq[c] || 0) + 1))
+    return Object.entries(freq).toSorted((a, b) => b[1] - a[1])[0][0]
 }
 
 export async function getAccentHex(source, quality = 10) {
