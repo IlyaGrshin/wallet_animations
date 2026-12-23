@@ -112,7 +112,7 @@ const AssetList = () => {
     const { scrollEl, listOffset } = useScrollMargin(listRef)
 
     // The compiler skips this component either way; scroll re-renders are the point.
-    // eslint-disable-next-line react-hooks/incompatible-library
+    // oxlint-disable-next-line react-compiler/incompatible-library
     const virtualizer = useVirtualizer({
         count: rows.length,
         getScrollElement: () => scrollEl,
