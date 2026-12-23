@@ -7,9 +7,6 @@
     padding-bottom: env(safe-area-inset-bottom);
 
     :global(body.apple) & {
-        --glass-tint-background: var(--glass-tint-raised);
-        --glass-surface-filter: saturate(300%) blur(8px);
-
         position: absolute;
         left: 21px;
         right: 21px;

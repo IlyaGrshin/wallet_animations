@@ -6,8 +6,7 @@
     display: flex;
     padding: 4px;
     border-radius: 100px;
-    background: var(--glass-tint-raised);
-    backdrop-filter: saturate(300%) blur(8px);
+    backdrop-filter: var(--glass-surface-filter);
     box-shadow: var(--glass-surface-shadow);
 
     // Match the real TabBar .root: sit at the platform baseline, but lift via

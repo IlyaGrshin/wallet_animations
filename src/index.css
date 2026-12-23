@@ -24,14 +24,6 @@
     --material-surface-shadow:
         0 1px 2px 0 rgb(0 0 0 / 8%),
         0 2px 16px 1px rgb(0 0 0 / 10%);
-
-    --glass-surface-shadow: 0 8px 48px 0 rgb(0 0 0 / 6%);
-    --glass-surface-contour:
-        0 0 0 0.5px rgb(0 0 0 / 6%),
-        0.5px 0 0 0 rgb(0 0 0 / 9.6%),
-        -0.5px 0 0 0 rgb(0 0 0 / 9.6%);
-    --glass-tint-raised: rgb(from var(--tg-theme-section-bg-color) r g b / 70%);
-    --glass-surface-filter: blur(8px);
 }
 
 :root {
@@ -61,7 +53,10 @@
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: transparent;
+    --glass-surface-filter: blur(6px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-rim: rgb(255 255 255 / 36%);
+    --glass-contour: rgb(0 0 0 / 9%);
+    --glass-contour-side: rgb(0 0 0 / 20%);
     --toast-background: rgb(45 45 45 / 0.8);
     --toast-text: #FFFFFF;
     --toast-link: #5AC8FA;
@@ -70,6 +65,28 @@
 body.material {
     --toast-background: rgb(40 48 57 / 0.92);
     --toast-link: #85CAFF;
+}
+
+/* Repeated on every scheme host: the rim and contour resolve where the shadow
+   is declared, so from :root alone a nested scheme would inherit the wrong ones. */
+:where(:root, [data-color-scheme]) {
+    /* Fitted against UIKit's regular glass on iOS 27: the diffusion is the haze
+       it mixes into the backdrop, the filter its colour response, the shadows
+       its lit edges and dark contour. In dark the filter brightens before the
+       blur on purpose: WebKit clamps highlights only at a blur, and that clamp
+       keeps the glass from washing out over white. Desaturating first keeps
+       the clamp from hitting one channel alone and shifting the hue. The 6px
+       blur is wider than the native 2px so text under a tab bar stays unreadable. */
+    --glass-surface-diffusion: blur(18px) opacity(0.65);
+    --glass-surface-shadow:
+        inset 0 1.5px 1px -1px var(--glass-rim),
+        inset 0 -1.5px 1px -1px var(--glass-rim),
+        inset 0 12px 6px -12px rgb(255 255 255 / 12%),
+        inset 0 -12px 6px -12px rgb(255 255 255 / 12%),
+        0 0 0 0.5px var(--glass-contour),
+        0.5px 0 0 0 var(--glass-contour-side),
+        -0.5px 0 0 0 var(--glass-contour-side),
+        0 8px 18px 0 rgb(0 0 0 / 2%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -100,7 +117,10 @@ body.material {
         --background-material-regular-color-2: rgba(0, 0, 0, 0);
         --background-material-regular-blend-mode-1: normal;
         --background-material-regular-blend-mode-2: normal;
-        --glass-tint-background: rgb(153 153 153 / 17%);
+        --glass-surface-filter: saturate(0.64) brightness(1.1) blur(6px) contrast(0.68) brightness(0.91) saturate(2.84);
+        --glass-rim: rgb(255 255 255 / 26%);
+        --glass-contour: transparent;
+        --glass-contour-side: rgb(0 0 0 / 45%);
     }
 }
 
@@ -131,7 +151,10 @@ body.material {
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: transparent;
+    --glass-surface-filter: blur(6px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-rim: rgb(255 255 255 / 36%);
+    --glass-contour: rgb(0 0 0 / 9%);
+    --glass-contour-side: rgb(0 0 0 / 20%);
 }
 
 :where([data-color-scheme="dark"]) {
@@ -161,7 +184,10 @@ body.material {
     --background-material-regular-color-2: rgba(0, 0, 0, 0);
     --background-material-regular-blend-mode-1: normal;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: rgb(153 153 153 / 17%);
+    --glass-surface-filter: saturate(0.64) brightness(1.1) blur(6px) contrast(0.68) brightness(0.91) saturate(2.84);
+    --glass-rim: rgb(255 255 255 / 26%);
+    --glass-contour: transparent;
+    --glass-contour-side: rgb(0 0 0 / 45%);
 }
 
 html, body {

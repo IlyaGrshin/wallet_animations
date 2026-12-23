@@ -56,13 +56,13 @@
         box-sizing: border-box;
         border-radius: 26px;
         padding: 10px;
-        background: var(--glass-tint-background);
         backdrop-filter: var(--glass-surface-filter);
-        box-shadow: var(--glass-surface-shadow), var(--glass-surface-contour);
+        box-shadow: var(--glass-surface-shadow);
 
         @supports (-apple-visual-effect: -apple-system-glass-material) {
             -apple-visual-effect: -apple-system-glass-material;
             backdrop-filter: none;
+            box-shadow: none;
         }
 
         .item {

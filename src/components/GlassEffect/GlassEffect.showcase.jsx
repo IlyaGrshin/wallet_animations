@@ -5,7 +5,7 @@ import SectionList from "../SectionList"
 import SectionHeader from "../SectionHeader"
 import Text from "../Text"
 import Image from "../Image"
-import GlassContainer, { GlassBorder } from "../GlassEffect"
+import GlassContainer from "../GlassEffect"
 
 import { BackButton } from "../../lib/twa"
 
@@ -79,7 +79,7 @@ const GlassEffectShowcase = () => (
             <SectionList>
                 <Demo
                     title="Surface"
-                    footer="GlassContainer with children wraps them in a background, a shadow and a single rim."
+                    footer="GlassContainer with children wraps them in a glass surface."
                 >
                     <Stage src={wide(1)}>
                         <GlassContainer className={styles.panel}>
@@ -96,26 +96,6 @@ const GlassEffectShowcase = () => (
                         <div className={styles.overlayHost}>
                             <GlassContainer />
                             <Label>Overlay</Label>
-                        </div>
-                    </Stage>
-                </Demo>
-
-                <Demo
-                    title="Rim"
-                    footer="A glass surface carries exactly one border. Pass muted inside an element that owns a backdrop-filter: the filter isolates blending, so the default overlay rim would turn into a stark white ring."
-                >
-                    <Stage src={wide(3)}>
-                        <div className={styles.rims}>
-                            <div className={`${styles.rim} ${styles.rimPlain}`}>
-                                <GlassBorder />
-                                <Label>Default</Label>
-                            </div>
-                            <div
-                                className={`${styles.rim} ${styles.rimFiltered}`}
-                            >
-                                <GlassBorder muted />
-                                <Label>Muted</Label>
-                            </div>
                         </div>
                     </Stage>
                 </Demo>

@@ -10,8 +10,7 @@ import * as styles from "./TextField.skeleton.module.scss"
 const TextFieldSkeleton = () => (
     <Page>
         <div className={styles.container}>
-            {/* The centering transform isolates the glass layers' blending. */}
-            <div className={styles.input} data-glass-isolated="">
+            <div className={styles.input}>
                 <GlassContainer style={{ borderRadius: "36px" }}>
                     <SkeletonBlock className={styles.field} />
                 </GlassContainer>

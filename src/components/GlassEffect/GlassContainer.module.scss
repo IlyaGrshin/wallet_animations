@@ -2,28 +2,32 @@
     position: relative;
 }
 
-.glassBackground {
+.diffusion,
+.glass {
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: var(--glass-tint-background);
-    backdrop-filter: var(--glass-surface-filter);
     z-index: 0;
     transform: translateZ(0);
     backface-visibility: hidden;
+}
+
+.diffusion {
+    backdrop-filter: var(--glass-surface-diffusion);
+
+    @supports (-apple-visual-effect: -apple-system-glass-material) {
+        display: none;
+    }
+}
+
+.glass {
+    backdrop-filter: var(--glass-surface-filter);
+    box-shadow: var(--glass-surface-shadow);
 
     @supports (-apple-visual-effect: -apple-system-glass-material) {
         -apple-visual-effect: -apple-system-glass-material;
         backdrop-filter: none;
+        box-shadow: none;
     }
-}
-
-.glassShadow {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 1;
-    box-shadow: var(--glass-surface-shadow), var(--glass-surface-contour);
 }

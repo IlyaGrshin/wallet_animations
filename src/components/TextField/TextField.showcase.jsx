@@ -56,8 +56,7 @@ function InputPage() {
                 }}
             >
                 <BackButton />
-                {/* Transform and paint containment isolate the glass blends. */}
-                <div className={styles.input} data-glass-isolated="">
+                <div className={styles.input}>
                     <GlassContainer style={{ borderRadius: "36px" }}>
                         <TextField label="Message" />
                     </GlassContainer>

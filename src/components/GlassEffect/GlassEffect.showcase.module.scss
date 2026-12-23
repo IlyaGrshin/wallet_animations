@@ -64,30 +64,6 @@
     border-radius: 28px;
 }
 
-.rims {
-    display: flex;
-    gap: 16px;
-}
-
-.rim {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 104px;
-    height: 96px;
-    border-radius: 24px;
-}
-
-.rimPlain {
-    background: rgb(255 255 255 / 12%);
-}
-
-.rimFiltered {
-    background: var(--glass-tint-background);
-    backdrop-filter: blur(8px);
-}
-
 .scroller {
     height: 220px;
 }

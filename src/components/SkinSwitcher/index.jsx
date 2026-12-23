@@ -33,10 +33,8 @@ const SkinSwitcher = () => {
         if (next !== skin) setSkin(next)
     }
 
-    // The root's fixed position and centering transform isolate blending, so
-    // the glass layers have no page backdrop to blend with.
     return (
-        <GlassContainer className={styles.root} data-glass-isolated="">
+        <GlassContainer className={styles.root}>
             <SegmentedControl
                 segments={SKINS.map((s) => s.label)}
                 defaultIndex={defaultIndex}

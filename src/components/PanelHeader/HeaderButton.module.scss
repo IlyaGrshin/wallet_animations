@@ -29,8 +29,6 @@ $swap-duration: 0.2s;
 }
 
 .regular {
-    --glass-tint-background: var(--glass-tint-raised);
-
     color: var(--tg-theme-text-color);
 
     :global(body.material) & {
@@ -41,9 +39,6 @@ $swap-duration: 0.2s;
 // Over content: the button forces the dark palette on itself (HeaderButton.js)
 // rather than picking a colour of its own.
 .overlay {
-    --glass-surface-filter: blur(20px);
-    --glass-glare-color: transparent;
-
     color: var(--tg-theme-button-text-color);
 }
 

@@ -150,12 +150,12 @@ const TabBar = ({ tabs, onChange, defaultIndex = 0 }) => {
             />
 
             <Activity mode={isApple ? "visible" : "hidden"}>
-                <GlassContainer />
                 <GradientMask
                     width={rootWidth}
                     height={64}
                     insets={maskInsets}
                 />
+                <GlassContainer />
             </Activity>
         </m.div>
     )
