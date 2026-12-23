@@ -2,7 +2,6 @@ import PropTypes from "prop-types"
 import cx from "clsx"
 import * as m from "motion/react-m"
 
-import GlassContainer from "../GlassEffect"
 import Tappable from "../Tappable"
 import Text from "../Text"
 import { useSkin } from "../../hooks/DeviceProvider"
@@ -29,7 +28,6 @@ const HeaderButton = ({
 }) => {
     const { isApple } = useSkin()
     const isText = typeof children === "string"
-    const hasRim = isApple && (variant === "regular" || variant === "overlay")
     const className = cx(
         styles.button,
         styles[variant],
@@ -50,7 +48,6 @@ const HeaderButton = ({
 
     const content = (
         <>
-            {hasRim && <GlassContainer />}
             <span className={styles.content}>
                 {swap ? (
                     <span className={styles.swap}>

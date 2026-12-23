@@ -1,3 +1,5 @@
+@use "../GlassEffect/glass" as *;
+
 $swap-easing: cubic-bezier(0.23, 1, 0.32, 1);
 $swap-duration: 0.2s;
 
@@ -25,6 +27,13 @@ $swap-duration: 0.2s;
     :global(body.material) & {
         background: none;
         box-shadow: none;
+    }
+}
+
+.regular,
+.overlay {
+    :global(body.apple) & {
+        @include glass;
     }
 }
 
@@ -92,7 +101,7 @@ $swap-duration: 0.2s;
     padding: 0 14px;
 }
 
-// Sits above the button's glass background and the rim.
+// Sits above the button's glass.
 .content {
     position: relative;
     z-index: 3;

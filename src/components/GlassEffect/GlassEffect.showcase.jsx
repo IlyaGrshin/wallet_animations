@@ -90,7 +90,7 @@ const GlassEffectShowcase = () => (
 
                 <Demo
                     title="Overlay"
-                    footer="Without children it renders the bare layers, which fill the nearest positioned parent."
+                    footer="Without children it renders the bare layer, which fills the nearest positioned parent."
                 >
                     <Stage src={wide(2)}>
                         <div className={styles.overlayHost}>

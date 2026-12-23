@@ -53,7 +53,7 @@
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-surface-filter: blur(6px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-surface-filter: blur(12px) contrast(0.31) brightness(1.52) saturate(1.96);
     --glass-rim: rgb(255 255 255 / 36%);
     --glass-contour: rgb(0 0 0 / 9%);
     --glass-contour-side: rgb(0 0 0 / 20%);
@@ -70,14 +70,13 @@ body.material {
 /* Repeated on every scheme host: the rim and contour resolve where the shadow
    is declared, so from :root alone a nested scheme would inherit the wrong ones. */
 :where(:root, [data-color-scheme]) {
-    /* Fitted against UIKit's regular glass on iOS 27: the diffusion is the haze
-       it mixes into the backdrop, the filter its colour response, the shadows
-       its lit edges and dark contour. In dark the filter brightens before the
-       blur on purpose: WebKit clamps highlights only at a blur, and that clamp
-       keeps the glass from washing out over white. Desaturating first keeps
-       the clamp from hitting one channel alone and shifting the hue. The 6px
-       blur is wider than the native 2px so text under a tab bar stays unreadable. */
-    --glass-surface-diffusion: blur(18px) opacity(0.65);
+    /* Fitted against UIKit's regular glass on iOS 27: the filter is its colour
+       response over a backdrop, the shadows its lit edges and dark contour. In
+       dark the filter brightens before the blur on purpose: WebKit clamps
+       highlights only at a blur, and that clamp keeps the glass from washing out
+       over white. Desaturating first keeps the clamp from hitting one channel
+       alone and shifting the hue. Native glass mixes a sharp backdrop with a wide
+       haze; one 12px blur stands in for both and keeps text beneath unreadable. */
     --glass-surface-shadow:
         inset 0 1.5px 1px -1px var(--glass-rim),
         inset 0 -1.5px 1px -1px var(--glass-rim),
@@ -145,7 +144,7 @@ body.material[data-color-scheme="dark"] {
         --background-material-regular-color-2: rgba(0, 0, 0, 0);
         --background-material-regular-blend-mode-1: normal;
         --background-material-regular-blend-mode-2: normal;
-        --glass-surface-filter: saturate(0.64) brightness(1.1) blur(6px) contrast(0.68) brightness(0.91) saturate(2.84);
+        --glass-surface-filter: saturate(0.64) brightness(1.1) blur(12px) contrast(0.68) brightness(0.91) saturate(2.84);
         --glass-rim: rgb(255 255 255 / 26%);
         --glass-contour: transparent;
         --glass-contour-side: rgb(0 0 0 / 45%);
@@ -179,7 +178,7 @@ body.material[data-color-scheme="dark"] {
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-surface-filter: blur(6px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-surface-filter: blur(12px) contrast(0.31) brightness(1.52) saturate(1.96);
     --glass-rim: rgb(255 255 255 / 36%);
     --glass-contour: rgb(0 0 0 / 9%);
     --glass-contour-side: rgb(0 0 0 / 20%);
@@ -212,7 +211,7 @@ body.material[data-color-scheme="dark"] {
     --background-material-regular-color-2: rgba(0, 0, 0, 0);
     --background-material-regular-blend-mode-1: normal;
     --background-material-regular-blend-mode-2: normal;
-    --glass-surface-filter: saturate(0.64) brightness(1.1) blur(6px) contrast(0.68) brightness(0.91) saturate(2.84);
+    --glass-surface-filter: saturate(0.64) brightness(1.1) blur(12px) contrast(0.68) brightness(0.91) saturate(2.84);
     --glass-rim: rgb(255 255 255 / 26%);
     --glass-contour: transparent;
     --glass-contour-side: rgb(0 0 0 / 45%);

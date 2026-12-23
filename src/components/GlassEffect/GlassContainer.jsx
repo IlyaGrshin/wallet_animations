@@ -3,21 +3,16 @@ import cx from "clsx"
 import * as styles from "./GlassContainer.module.scss"
 
 /**
- * iOS 27 glass surface in two layers: a wide translucent blur, then the
- * material, a backdrop filter with a shadow stack for the lit edges, contour
- * and drop shadow. With children it wraps them; with none it renders the layers
- * into a positioned parent. Tuned through the `--glass-surface-*` tokens. A
- * host with filter, opacity, clip-path or mask blanks the backdrop.
+ * iOS 27 glass surface: a backdrop filter for the material and a shadow stack
+ * for the lit edges, contour and drop shadow. With children it wraps them; with
+ * none it renders the layer into a positioned parent. Tuned through the
+ * `--glass-surface-*` tokens. A host with filter, opacity, clip-path or mask
+ * blanks the backdrop. An element that scales takes the `glass` mixin instead.
  * @example
  * <GlassContainer className={styles.bar}>{children}</GlassContainer>
  */
 const GlassContainer = ({ children, className = "", style = {}, ...rest }) => {
-    const glass = (
-        <>
-            <div className={styles.diffusion} aria-hidden="true" />
-            <div className={styles.glass} aria-hidden="true" />
-        </>
-    )
+    const glass = <div className={styles.glass} aria-hidden="true" />
 
     if (!children) return glass
 
