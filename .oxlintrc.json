@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react"],
+  "jsPlugins": [
+    { "name": "react-props", "specifier": "eslint-plugin-react" },
+    { "name": "react-compiler", "specifier": "eslint-plugin-react-hooks" }
+  ],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "es2024": true },
+  "settings": { "react": { "version": "19.3" } },
+  "ignorePatterns": ["build/", "node_modules/"],
+  "rules": {
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
+    "react/require-render-return": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "off",
+    "react/set-state-in-effect": "off",
+
+    "react-props/prop-types": "error",
+
+    "react-compiler/static-components": "error",
+    "react-compiler/use-memo": "error",
+    "react-compiler/preserve-manual-memoization": "error",
+    "react-compiler/incompatible-library": "warn",
+    "react-compiler/immutability": "error",
+    "react-compiler/globals": "error",
+    "react-compiler/refs": "error",
+    "react-compiler/error-boundaries": "error",
+    "react-compiler/purity": "error",
+    "react-compiler/set-state-in-render": "error",
+    "react-compiler/unsupported-syntax": "warn",
+    "react-compiler/config": "error",
+    "react-compiler/gating": "error"
+  }
+}
