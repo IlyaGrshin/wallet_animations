@@ -1,0 +1,12 @@
+// Put this on the element that scales: Safari can drop a child's
+// backdrop-filter while its parent animates.
+@mixin glass {
+    backdrop-filter: var(--glass-surface-filter);
+    box-shadow: var(--glass-surface-shadow);
+
+    @supports (-apple-visual-effect: -apple-system-glass-material) {
+        -apple-visual-effect: -apple-system-glass-material;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+}
