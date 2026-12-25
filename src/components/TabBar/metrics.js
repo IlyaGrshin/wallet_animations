@@ -1,5 +1,8 @@
 export const EDGE_INSET = 21
 
+// Must match the negative margin between Apple tabs in Tab.module.scss.
+export const APPLE_TAB_OVERLAP = 7.33
+
 const HUG_MAX_TABS = 3
 const MIN_ITEM_WIDTH = 94
 const LABEL_PADDING = 39
