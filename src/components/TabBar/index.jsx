@@ -3,11 +3,12 @@ import PropTypes from "prop-types"
 import * as m from "motion/react-m"
 import { useSkin } from "../../hooks/DeviceProvider"
 import { useResizeObserver } from "../../hooks/useResizeObserver"
+import { clamp } from "../../utils/number"
 import { GlassBorder } from "../GlassEffect"
 import * as styles from "./TabBar.module.scss"
 import Tab from "./components/Tab"
 import { useIndicatorDrag } from "./useIndicatorDrag"
-import { EDGE_INSET, barWidth } from "./metrics"
+import { APPLE_TAB_OVERLAP, EDGE_INSET, barWidth } from "./metrics"
 import GradientMask from "./components/GradientMask"
 
 const TabBarOverlay = ({
@@ -43,7 +44,7 @@ const TabBarOverlay = ({
 
 const TabBar = ({ tabs, onChange, defaultIndex = 0 }) => {
     const { isApple } = useSkin()
-    const [activeIndex, setActiveIndex] = useState(defaultIndex)
+    const [selectedIndex, setSelectedIndex] = useState(defaultIndex)
     const [replayNonce, setReplayNonce] = useState(0)
 
     // Sync with props during render instead of in effects: no extra commit
@@ -51,19 +52,15 @@ const TabBar = ({ tabs, onChange, defaultIndex = 0 }) => {
     const [prevDefaultIndex, setPrevDefaultIndex] = useState(defaultIndex)
     if (defaultIndex !== prevDefaultIndex) {
         setPrevDefaultIndex(defaultIndex)
-        setActiveIndex(defaultIndex)
+        setSelectedIndex(defaultIndex)
     }
-    const [prevTabsLength, setPrevTabsLength] = useState(tabs.length)
-    if (tabs.length !== prevTabsLength) {
-        setPrevTabsLength(tabs.length)
-        setActiveIndex((prev) => Math.min(prev, tabs.length - 1))
-    }
+    const activeIndex = clamp(selectedIndex, 0, Math.max(0, tabs.length - 1))
 
     const handleSegmentClick = (index) => {
         if (index === activeIndex) {
             setReplayNonce((n) => n + 1)
         } else {
-            setActiveIndex(index)
+            setSelectedIndex(index)
             onChange?.(index)
         }
     }
@@ -76,6 +73,7 @@ const TabBar = ({ tabs, onChange, defaultIndex = 0 }) => {
 
     const indicator = useIndicatorDrag({
         tabsLength: tabs.length,
+        tabOverlap: isApple ? APPLE_TAB_OVERLAP : 0,
         activeIndex,
         onSnapToSame: () => setReplayNonce((n) => n + 1),
         onSnapToNew: handleSegmentClick,

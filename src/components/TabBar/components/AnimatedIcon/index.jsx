@@ -12,7 +12,8 @@ const readMeta = (markup, name) =>
 
 // Tab icon exported from Lottie to SMIL (scripts/lottie-to-smil). Keeps the
 // Lottie playback contract: play [0, activeFrame] on activation, play
-// [activeFrame, end] and rest at 0 on deactivation.
+// [activeFrame, end] and rest at 0 on deactivation. A new playKey replays the
+// active icon.
 const AnimatedIcon = ({
     name,
     isActive,
@@ -31,6 +32,7 @@ const AnimatedIcon = ({
     const rootRef = useRef(null)
     const playerRef = useRef(null)
     const wasActiveRef = useRef(false)
+    const prevPlayKeyRef = useRef(playKey)
 
     const fps = readMeta(markup, "fps")
     const lastFrame = readMeta(markup, "frames")
@@ -45,6 +47,9 @@ const AnimatedIcon = ({
         const svg = rootRef.current?.firstElementChild
         if (!svg) return
 
+        const playKeyChanged = prevPlayKeyRef.current !== playKey
+        prevPlayKeyRef.current = playKey
+
         let player = playerRef.current
         if (player?.svg !== svg) {
             player?.stop()
@@ -55,7 +60,7 @@ const AnimatedIcon = ({
             return
         }
 
-        if (isActive && !wasActiveRef.current) {
+        if (isActive && (!wasActiveRef.current || playKeyChanged)) {
             if (activeFrame > 0 && !reduceMotion) {
                 player.play(0, activeFrame)
             } else {
@@ -69,7 +74,9 @@ const AnimatedIcon = ({
                 player.seek(0)
             }
             wasActiveRef.current = false
-        } else {
+        } else if (!playKeyChanged) {
+            // playKey changes for every tab at once; an inactive icon must
+            // finish its outro instead of jumping to rest.
             player.seek(isActive ? activeFrame : 0)
         }
     }, [isActive, playKey, markup, fps, lastFrame, activeFrame, reduceMotion])

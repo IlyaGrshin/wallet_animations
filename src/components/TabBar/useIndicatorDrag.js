@@ -11,27 +11,34 @@ const SPRING = { type: "spring", stiffness: 800, damping: 50 }
 // regular (WAAPI-accelerated) spring.
 export function useIndicatorDrag({
     tabsLength,
+    tabOverlap,
     activeIndex,
     onSnapToSame,
     onSnapToNew,
 }) {
     const overlayRef = useRef(null)
     const isDraggingRef = useRef(false)
-    const dragLeftPercentRef = useRef(null)
+    const dragPositionRef = useRef(null)
     const pressedIndexRef = useRef(null)
     const activePointerIdRef = useRef(null)
     const isPointerDownRef = useRef(false)
     const pointerDownIdRef = useRef(null)
     const startXRef = useRef(0)
 
-    const segmentPercent = 100 / tabsLength
+    const lastIndex = Math.max(0, tabsLength - 1)
 
-    const clipPathAt = (index) => {
-        const indicatorWidth = `calc(${segmentPercent}% + 7.33px - 4px)`
-        const indicatorLeft = `calc(${segmentPercent * index}% - ${3.67 * index}px)`
-        const clipRight = `calc(100% - (${indicatorLeft} + ${indicatorWidth}) - 2.33px * ${index})`
-        return `inset(0 ${clipRight} 0 ${indicatorLeft} round 100px)`
+    // Equal tabs overlapping by `tabOverlap` px start every
+    // (width - tabOverlap) / count. `position` is a tab index, fractional
+    // while dragging.
+    const insetFor = (tabsAway) => {
+        const count = lastIndex + 1
+        const percent = (100 / count) * tabsAway
+        const px = (tabOverlap / count) * tabsAway
+        return `calc(${percent}% - ${px}px)`
     }
+
+    const clipPathAt = (position) =>
+        `inset(0 ${insetFor(lastIndex - position)} 0 ${insetFor(position)} round 100px)`
 
     const settledClipPath = clipPathAt(activeIndex)
 
@@ -42,13 +49,11 @@ export function useIndicatorDrag({
 
     const settle = () => springTo(settledClipPath)
 
-    const setDragClipPath = (left) => {
-        dragLeftPercentRef.current = left
+    const setDragPosition = (position) => {
+        dragPositionRef.current = position
         animate(
             overlayRef.current,
-            {
-                clipPath: `inset(0 ${100 - (left + segmentPercent)}% 0 ${left}% round 100px)`,
-            },
+            { clipPath: clipPathAt(position) },
             { duration: 0 }
         )
     }
@@ -89,15 +94,14 @@ export function useIndicatorDrag({
         const xRel = clientX - rect.left
         const width = rect.width
         if (width <= 0) return
-        const centerPercent = (xRel / width) * 100
-        setDragClipPath(
-            clamp(centerPercent - segmentPercent / 2, 0, 100 - segmentPercent)
-        )
+        const step = (width - tabOverlap) / tabsLength
+        const tabWidth = step + tabOverlap
+        setDragPosition(clamp((xRel - tabWidth / 2) / step, 0, lastIndex))
     }
 
     const resetDrag = () => {
         isDraggingRef.current = false
-        dragLeftPercentRef.current = null
+        dragPositionRef.current = null
         pressedIndexRef.current = null
         activePointerIdRef.current = null
     }
@@ -154,14 +158,10 @@ export function useIndicatorDrag({
 
     const finishDrag = (clientX) => {
         // Snap to nearest tab by current pointer/drag position
-        const dragLeftPercent = dragLeftPercentRef.current
+        const dragPosition = dragPositionRef.current
         let nextIndex = indexFromClientX(clientX) ?? activeIndex
-        if (typeof clientX !== "number" && dragLeftPercent != null) {
-            nextIndex = clamp(
-                Math.round(dragLeftPercent / segmentPercent),
-                0,
-                tabsLength - 1
-            )
+        if (typeof clientX !== "number" && dragPosition != null) {
+            nextIndex = Math.round(dragPosition)
         }
 
         resetDrag()
