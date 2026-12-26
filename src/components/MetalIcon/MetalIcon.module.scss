@@ -1,0 +1,28 @@
+.root {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--tg-theme-button-color);
+        outline-offset: 8px;
+        border-radius: 16px;
+    }
+}
+
+// Larger than the button, so a turning icon has room around the frame.
+.canvas {
+    display: block;
+    width: calc(var(--icon-size) * var(--icon-canvas));
+    height: calc(var(--icon-size) * var(--icon-canvas));
+    margin: calc(var(--icon-size) * (1 - var(--icon-canvas)) / 2);
+    touch-action: pan-y;
+}
