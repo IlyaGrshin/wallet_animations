@@ -2,22 +2,28 @@ import art from "./art/faceId.json"
 import { to, nudge, rest, glint, SWAY } from "../steps"
 import { SNAPPY, BOUNCY } from "../spring"
 
-// Frame corners of Face ID: piece index and the way to the middle.
+// Corners of the frame and the way to the middle.
 const CORNERS = [
-    [0, 1, -1],
-    [1, -1, -1],
-    [7, 1, 1],
-    [8, -1, 1],
+    ["bottomLeft", 1, -1],
+    ["bottomRight", -1, -1],
+    ["topLeft", 1, 1],
+    ["topRight", -1, 1],
 ]
 const moveFrame = (distance, at) =>
-    CORNERS.flatMap(([index, x, y]) => [
-        to(`pieces.${index}.x`, x * distance, SNAPPY, at),
-        to(`pieces.${index}.y`, y * distance, SNAPPY, at),
+    CORNERS.flatMap(([corner, x, y]) => [
+        to(`${corner}.x`, x * distance, SNAPPY, at),
+        to(`${corner}.y`, y * distance, SNAPPY, at),
     ])
 
 export default {
     name: "faceId",
     art,
+    parts: {
+        bottomLeft: "pieces.0",
+        bottomRight: "pieces.1",
+        topLeft: "pieces.6",
+        topRight: "pieces.7",
+    },
     signature: [
         to("yaw", -16, SNAPPY),
         to("yaw", 18, SNAPPY, 0.28),

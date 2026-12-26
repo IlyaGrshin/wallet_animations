@@ -8,13 +8,14 @@ const STRIKE = -14
 export default {
     name: "gavel",
     art,
+    parts: { block: "pieces.0", hammer: "pieces.1" },
     // The far end of the grip.
-    pivots: { pieces: [undefined, [46, 28]] },
+    pivots: { hammer: [46, 28] },
     signature: [
-        to("pieces.1.roll", 24, spring(0.4)),
-        to("pieces.1.roll", STRIKE, spring(0.2), 0.28),
-        nudge("pieces.0.y", 3, SHAKE, 0.38),
+        to("hammer.roll", 24, spring(0.4)),
+        to("hammer.roll", STRIKE, spring(0.2), 0.28),
+        nudge("block.y", 3, SHAKE, 0.38),
         nudge("y", 3, SHAKE, 0.38),
-        rest("pieces.1.roll", BOUNCY, 0.42),
+        rest("hammer.roll", BOUNCY, 0.42),
     ],
 }

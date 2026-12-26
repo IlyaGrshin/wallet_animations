@@ -1,13 +1,17 @@
-/** Turns flat spring values ("glyph.lift") into the pose the renderer draws. */
+/**
+ * Turns flat spring values ("glyph.lift") into the pose the renderer draws. The
+ * first word can be a name from `parts` of the icon, like "flap.tilt".
+ */
 export const toPose = (icon, values) => {
     const { orbit = 0, ...channels } = values
-    const { pivots, hinge } = icon
+    const { parts, pivots, hinge } = icon
     const pose = {
         body: { pivot: pivots?.body ?? [0, 0] },
         glyph: pivots?.glyph ? { pivot: pivots.glyph } : {},
     }
     for (const [key, raw] of Object.entries(channels)) {
-        const path = key.split(".")
+        const [first, ...others] = key.split(".")
+        const path = [...(parts?.[first] ?? first).split("."), ...others]
         const leaf = path.pop()
         let node = pose
         for (const part of path) node = node[part] ??= {}
@@ -16,9 +20,15 @@ export const toPose = (icon, values) => {
         node[leaf] = leaf === "lift" || leaf === "tilt" ? Math.abs(raw) : raw
     }
     // Pieces turn around themselves, not around the middle of the icon.
-    for (const [index, piece] of Object.entries(pose.pieces ?? {})) {
-        piece.pivot = pivots?.pieces?.[index]
+    for (const piece of Object.values(pose.pieces ?? {})) {
+        piece.pivot = undefined
         piece.hinge = hinge
+    }
+    // Unless their part has a pivot.
+    for (const [name, path] of Object.entries(parts ?? {})) {
+        const [group, index] = path.split(".")
+        const piece = pose[group]?.[index]
+        if (piece && pivots?.[name]) piece.pivot = pivots[name]
     }
     if (orbit) {
         const angle = orbit * Math.PI * 2

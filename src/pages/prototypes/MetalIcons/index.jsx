@@ -23,25 +23,26 @@ const MODES = ["signature", "entrance", "turn", "glint", "loop"]
 const MODE_LABELS = ["Signature", "Entrance", "Turn", "Glint", "Loop"]
 const STAGGER_MS = 60
 
+// Icon name, and the title of the screen it was drawn for.
 const ICONS = [
     ["at", "Enter Email"],
-    ["mail", "Email Code"],
+    ["envelope", "Email Code"],
     ["lock", "Set Passcode"],
     ["faceId", "Face ID"],
-    ["profile", "KYC Checklist"],
-    ["success", "Request Received"],
-    ["moon", "No History Yet"],
+    ["personCircle", "KYC Checklist"],
+    ["checkmarkCircle", "Request Received"],
+    ["moonStar", "No History Yet"],
     ["clock", "P2P Unavailable"],
     ["sparkles", "How It Works"],
-    ["document", "Update Documents"],
-    ["merchant", "Trusted Merchant"],
-    ["recover", "Recover Account"],
-    ["search", "Nothing Found"],
-    ["prohibited", "Unsupported Region"],
-    ["error", "Went Wrong"],
-    ["warning", "Connection Issue"],
-    ["diamond", "Rewards"],
-    ["puzzle", "Squad Season"],
+    ["personTextRectangle", "Update Documents"],
+    ["checkmarkSeal", "Trusted Merchant"],
+    ["arrowsCirclepath", "Recover Account"],
+    ["magnifyingglass", "Nothing Found"],
+    ["nosign", "Unsupported Region"],
+    ["xmarkOctagon", "Went Wrong"],
+    ["exclamationmarkTriangle", "Connection Issue"],
+    ["gem", "Rewards"],
+    ["personPuzzlepiece", "Squad Season"],
     ["gavel", "Auction"],
     ["bag", "P2P Market"],
     ["percent", "Wallet Earn"],
@@ -70,14 +71,14 @@ const MetalIcons = () => {
             <Page mode="primary">
                 <div className={styles.root}>
                     <div className={styles.grid}>
-                        {ICONS.map(([name, label]) => (
+                        {ICONS.map(([name, title]) => (
                             <div key={name} className={styles.tile}>
                                 <MetalIcon
                                     ref={(icon) => {
                                         iconsRef.current.set(name, icon)
                                     }}
                                     icon={iconOf(name)}
-                                    label={label}
+                                    label={title}
                                     mode={mode}
                                 />
                                 <Tappable
@@ -88,7 +89,7 @@ const MetalIcons = () => {
                                     onClick={() => {
                                         setPreview({
                                             icon: iconOf(name),
-                                            title: label,
+                                            title,
                                         })
                                         handlers.preview.open()
                                     }}
@@ -97,7 +98,7 @@ const MetalIcons = () => {
                                         apple={{ variant: "footnote" }}
                                         material={{ variant: "subheadline2" }}
                                     >
-                                        {label}
+                                        {name}
                                     </Text>
                                 </Tappable>
                             </div>

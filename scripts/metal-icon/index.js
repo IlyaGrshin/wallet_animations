@@ -5,13 +5,17 @@
 //   1. Select the whole 112 x 112 icon frame in Figma and export it as SVG.
 //   2. yarn icons:metal path/to/lock.svg [more.svg ...]
 //
-// The file name becomes the icon name. If only the group inside the frame can
-// be exported, add its position in the frame: --at 14.15,6.25
+// The file name becomes the icon name. Name what is drawn, not where it is used,
+// in SF Symbols words: checkmarkCircle, not success.
+//
+// If only the group inside the frame can be exported, add its position in the
+// frame: --at 14.15,6.25
 import { access, readFile, writeFile } from "node:fs/promises"
 import { basename, dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 import { toArt } from "./art.js"
+import { toMaterial } from "./material.js"
 import { readShapes } from "./svg.js"
 
 const ICONS_DIR = join(
@@ -51,7 +55,7 @@ const convert = async (file, at) => {
                 "Export the whole frame or pass --at x,y"
         )
     }
-    const art = toArt(shapes, at ?? [0, 0])
+    const art = toMaterial(toArt(shapes, at ?? [0, 0]))
     await writeFile(
         join(ICONS_DIR, "art", `${name}.json`),
         `${JSON.stringify(art)}\n`
@@ -59,13 +63,15 @@ const convert = async (file, at) => {
     const depths = [art.body, art.glyph]
         .filter(Boolean)
         .map(({ depth }) => depth)
-    console.log(`${name.padEnd(12)} depth ${depths.join(" + ")}`)
+    console.log(
+        `${name.padEnd(24)} ${art.material}, depth ${depths.join(" + ")}`
+    )
 
     const module = join(ICONS_DIR, `${name}.js`)
     if (await exists(module)) return
     await writeFile(module, starter(name))
     console.log(
-        `${" ".repeat(13)}new icon: write its motion in icons/${name}.js and ` +
+        `${" ".repeat(25)}new icon: write its motion in icons/${name}.js and ` +
             "add it to ICONS in src/pages/prototypes/MetalIcons/index.jsx"
     )
 }

@@ -1,9 +1,9 @@
-import art from "./art/profile.json"
+import art from "./art/personCircle.json"
 import { to, nudge, rest, SWAY } from "../steps"
 import { SNAPPY, BOUNCY } from "../spring"
 
 export default {
-    name: "profile",
+    name: "personCircle",
     art,
     signature: [
         to("yaw", 40, SNAPPY),

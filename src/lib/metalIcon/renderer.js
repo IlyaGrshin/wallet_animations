@@ -1,5 +1,6 @@
 import { mapContour, parsePieces, traceContour, traceWalls } from "./geometry"
 import { prepareLight, relight } from "./light"
+import { withMaterial } from "./materials"
 import { wallShade } from "./shade"
 import {
     createView,
@@ -26,8 +27,9 @@ const cache = new WeakMap()
 /** Parses an icon from icons/ once and returns it ready for `drawIcon`. */
 export const getIcon = (icon) => {
     if (!cache.has(icon)) {
-        const { center, body, glyph } = icon.art
-        const prepare = (part) => {
+        const { center } = icon.art
+        const prepare = (name) => {
+            const part = withMaterial(icon.art, name)
             if (!part) return undefined
             const pieces = parsePieces(part.d).map((piece, index) => ({
                 ...piece,
@@ -41,8 +43,8 @@ export const getIcon = (icon) => {
         }
         cache.set(icon, {
             center,
-            body: prepare(body),
-            glyph: prepare(glyph),
+            body: prepare("body"),
+            glyph: prepare("glyph"),
             reshape: icon.reshape,
         })
     }

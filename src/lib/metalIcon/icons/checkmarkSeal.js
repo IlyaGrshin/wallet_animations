@@ -1,9 +1,9 @@
-import art from "./art/merchant.json"
+import art from "./art/checkmarkSeal.json"
 import { nudge, spin, glint, SPIN } from "../steps"
 import { BOUNCY } from "../spring"
 
 export default {
-    name: "merchant",
+    name: "checkmarkSeal",
     art,
     signature: [
         spin("body.roll", 90, SPIN),

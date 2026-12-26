@@ -5,6 +5,7 @@ import { strokeShape } from "../stroke"
 export default {
     name: "at",
     art,
+    parts: { line: "pieces.0" },
     // In from the tail, round the ring, up the stem, then round the bowl.
     reshape: strokeShape([
         [23.93, 44.99, 19.7, 37.04],
@@ -23,5 +24,5 @@ export default {
         [0, 15.38, 0, 24.38],
         [14.93, 0.22, 17.85, 16.31],
     ]),
-    signature: [...write("pieces.0", 0.85, 0.05), nudge("yaw", 14, SWAY)],
+    signature: [...write("line", 0.85, 0.05), nudge("yaw", 14, SWAY)],
 }

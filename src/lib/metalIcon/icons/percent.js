@@ -12,11 +12,12 @@ const squeeze = (piece, at = 0) => [
 export default {
     name: "percent",
     art,
+    parts: { topDot: "pieces.1", bottomDot: "pieces.2" },
     signature: [
-        spin("pieces.1.roll", 180, SPIN),
-        spin("pieces.2.roll", -180, SPIN, 0.1),
-        ...squeeze("pieces.1"),
-        ...squeeze("pieces.2", 0.1),
+        spin("topDot.roll", 180, SPIN),
+        spin("bottomDot.roll", -180, SPIN, 0.1),
+        ...squeeze("topDot"),
+        ...squeeze("bottomDot", 0.1),
         nudge("yaw", 20, SWAY),
         glint(0.1),
     ],

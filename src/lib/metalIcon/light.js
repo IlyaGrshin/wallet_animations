@@ -2,6 +2,7 @@
 // where it is, what changes is how the icon meets it. Same model and numbers as
 // the seal on the landing page (wallet-landing, sealExtrude.js).
 import { toPolygon } from "./geometry"
+import { PAINTS } from "./materials"
 import { amountOf, faceShade, mix } from "./shade"
 
 const RADIANS = Math.PI / 180
@@ -28,8 +29,6 @@ const SHEEN_STOPS = [
 ]
 // The played flash is the same band, brighter, swept over the whole face.
 const GLINT_PEAK = 0.55
-
-const PAINTS = ["side", "sideStroke", "face", "faceStroke", "rim"]
 
 const direction = (degrees) => [
     Math.cos(degrees * RADIANS),

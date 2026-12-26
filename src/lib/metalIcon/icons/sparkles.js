@@ -11,9 +11,10 @@ const twinkle = (piece, turn, at = 0) => [
 export default {
     name: "sparkles",
     art,
+    parts: { large: "pieces.0", small: "pieces.1" },
     signature: [
-        ...twinkle("pieces.0", 90),
-        ...twinkle("pieces.1", -90, 0.12),
+        ...twinkle("large", 90),
+        ...twinkle("small", -90, 0.12),
         glint(0.1),
     ],
 }
