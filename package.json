@@ -35,7 +35,8 @@
     "format:check": "prettier --check 'src/**/*.{js,jsx,ts,tsx,json,scss}' --cache",
     "screenshot:story": "node scripts/screenshot-story.js",
     "story-server": "node scripts/story-server.js",
-    "icons:lottie": "node scripts/lottie-to-smil/index.js"
+    "icons:lottie": "node scripts/lottie-to-smil/index.js",
+    "icons:metal": "node scripts/metal-icon/index.js"
   },
   "browserslist": {
     "production": [
