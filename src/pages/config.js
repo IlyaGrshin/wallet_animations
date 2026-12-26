@@ -278,6 +278,12 @@ const config = [
                 ),
             },
             {
+                title: "Metal Icons",
+                component: lazyWithPreload(
+                    () => import("./prototypes/MetalIcons")
+                ),
+            },
+            {
                 title: "Background Tests",
                 component: lazyWithPreload(
                     () => import("./prototypes/ColorChanging")
