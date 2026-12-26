@@ -98,7 +98,9 @@ export const attachGesture = ({
         )
         const first = recent[0]
         const last = recent.at(-1)
-        const seconds = first ? (last.time - first.time) / 1000 : 0
+        // Only a real release throws it: a scroll that takes over does not.
+        const isFlick = event.type === "pointerup" && first
+        const seconds = isFlick ? (last.time - first.time) / 1000 : 0
         const speed = (key) =>
             seconds > 0
                 ? clamp((last[key] - first[key]) / seconds, MAX_SPEED)

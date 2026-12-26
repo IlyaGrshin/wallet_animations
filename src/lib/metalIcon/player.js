@@ -90,7 +90,14 @@ export const createPlayer = (canvas) => {
     }
 
     const onMotionChange = () => {
-        loop?.toggle(isLoop())
+        if (!icon) return
+        if (motionQuery.matches) {
+            springs.reset()
+            // A new one, as the old one would take a while to stop floating.
+            loop = createLoop(icon, springs)
+            if (!isWaiting) draw()
+        }
+        loop.toggle(isLoop())
         wake()
     }
 

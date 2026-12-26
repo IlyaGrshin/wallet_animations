@@ -6,6 +6,7 @@ import SegmentedControl from "../../../components/SegmentedControl"
 import Tappable from "../../../components/Tappable"
 import Text from "../../../components/Text"
 import { RegularButton } from "../../../components/Button"
+import useModal from "../../../hooks/useModal"
 import { BackButton } from "../../../lib/twa"
 
 import ScreenPreview from "./ScreenPreview"
@@ -48,7 +49,8 @@ const ICONS = [
 
 const MetalIcons = () => {
     const [mode, setMode] = useState(MODES[0])
-    const [preview, setPreview] = useState({ isOpen: false })
+    const [preview, setPreview] = useState({})
+    const { handlers } = useModal(["preview"])
     const iconsRef = useRef(new Map())
     const timersRef = useRef([])
 
@@ -83,13 +85,13 @@ const MetalIcons = () => {
                                     type="button"
                                     mode="opacity"
                                     className={styles.label}
-                                    onClick={() =>
+                                    onClick={() => {
                                         setPreview({
-                                            isOpen: true,
                                             icon: iconOf(name),
                                             title: label,
                                         })
-                                    }
+                                        handlers.preview.open()
+                                    }}
                                 >
                                     <Text
                                         apple={{ variant: "footnote" }}
@@ -117,7 +119,8 @@ const MetalIcons = () => {
             </Page>
             <ScreenPreview
                 {...preview}
-                onClose={() => setPreview({ ...preview, isOpen: false })}
+                isOpen={handlers.preview.isOpen}
+                onClose={handlers.preview.close}
             />
         </>
     )

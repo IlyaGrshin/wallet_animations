@@ -97,6 +97,13 @@ export const createSprings = () => {
         }
     }
 
+    /** Stops everything at once, at rest. */
+    const reset = () => {
+        queue = []
+        tweens = []
+        channels.clear()
+    }
+
     const play = (steps) => {
         release()
         for (const { at = 0, ...step } of steps) {
@@ -153,5 +160,5 @@ export const createSprings = () => {
         return values
     }
 
-    return { get, read, play, release, advance, snapshot }
+    return { get, read, play, release, reset, advance, snapshot }
 }
