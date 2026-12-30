@@ -3,6 +3,8 @@ import PropTypes from "prop-types"
 import * as m from "motion/react-m"
 import cx from "clsx"
 
+import { forgetFailedLottieIcons } from "@icons/lottie"
+import ErrorBoundary from "../../../ErrorBoundary"
 import AnimatedIcon from "../AnimatedIcon"
 import * as styles from "./Tab.module.scss"
 
@@ -33,15 +35,20 @@ const Tab = ({
             className={styles.icon}
         >
             {lottieIcon ? (
-                <Suspense fallback={icon || null}>
-                    <AnimatedIcon
-                        name={lottieIcon}
-                        isActive={isActive}
-                        playKey={playKey}
-                        activeSegment={activeSegment}
-                        activeSegmentTime={activeSegmentTime}
-                    />
-                </Suspense>
+                <ErrorBoundary
+                    fallback={icon || null}
+                    onError={forgetFailedLottieIcons}
+                >
+                    <Suspense fallback={icon || null}>
+                        <AnimatedIcon
+                            name={lottieIcon}
+                            isActive={isActive}
+                            playKey={playKey}
+                            activeSegment={activeSegment}
+                            activeSegmentTime={activeSegmentTime}
+                        />
+                    </Suspense>
+                </ErrorBoundary>
             ) : (
                 icon
             )}

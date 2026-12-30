@@ -28,6 +28,7 @@ class ErrorBoundary extends Component {
 
     componentDidCatch(error, errorInfo) {
         console.error("ErrorBoundary caught an error:", error, errorInfo)
+        this.props.onError?.(error)
     }
 
     render() {
@@ -42,6 +43,7 @@ class ErrorBoundary extends Component {
 ErrorBoundary.propTypes = {
     fallback: PropTypes.node,
     children: PropTypes.node,
+    onError: PropTypes.func,
     resetKeys: PropTypes.array,
 }
 
