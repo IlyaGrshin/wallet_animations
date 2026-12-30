@@ -1,0 +1,134 @@
+// Figma draws the card at 252px wide; every size below is in those pixels
+// and scales with the frame's width.
+@function u($px) {
+    @return calc(#{$px} * 100cqw / 252);
+}
+
+.page {
+    padding: 16px;
+}
+
+// Rows are absolutely placed by the virtualizer; each is its own grid
+.grid {
+    position: relative;
+}
+
+.row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: var(--column-gap);
+    width: 100%;
+}
+
+.tile {
+    min-width: 0;
+}
+
+.caption {
+    margin-top: 4px;
+    color: var(--tg-theme-hint-color);
+    text-align: center;
+}
+
+.placeholder {
+    --skeleton-radius: 0;
+    --skeleton-inset-bottom: 0;
+
+    aspect-ratio: 252 / 157.5;
+}
+
+.frame {
+    container-type: inline-size;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.card {
+    position: relative;
+    aspect-ratio: 252 / 157.5;
+    overflow: hidden;
+    background: var(--base);
+    color: white;
+    font-family: var(--rounded-stack);
+    font-variant-numeric: lining-nums;
+}
+
+.glowLeft,
+.glowTop {
+    position: absolute;
+    filter: blur(u(39.375));
+}
+
+.glowLeft {
+    top: u(118.125);
+    left: u(-37.8);
+    width: u(113.4);
+    height: u(113.4);
+    background: var(--glow-left);
+}
+
+.glowTop {
+    top: u(-59.85);
+    left: u(119.7);
+    width: u(184.275);
+    height: u(113.4);
+    background: var(--glow-top);
+}
+
+.logo {
+    position: absolute;
+    top: u(14);
+    left: 50%;
+    width: u(40.952);
+    height: u(12);
+    transform: translateX(-50%);
+}
+
+.amountRow {
+    position: absolute;
+    top: u(59.85);
+    left: 0;
+    height: u(39.375);
+}
+
+.coin {
+    position: relative;
+    flex-shrink: 0;
+    width: u(39.375);
+    height: u(39.375);
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.coinIcon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.amount {
+    font-size: u(47.25);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: u(-1.8028);
+    text-box: trim-both cap alphabetic;
+}
+
+.fiat {
+    position: absolute;
+    top: u(131.51);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: u(14.175);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: u(0.0864);
+    white-space: nowrap;
+    text-box: trim-both cap alphabetic;
+}

@@ -38,17 +38,31 @@ const hexToOklab = (hex) => {
     ]
 }
 
-const oklabToHex = (L, A, B) => {
+const oklabToLinear = (L, A, B) => {
     const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3
     const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3
     const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3
-    const lin = [
+    return [
         4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
         -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
         -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
     ]
-    return rgbToHex(lin.map((c) => toGamma(clamp01(c)) * 255))
 }
+
+const oklabToHex = (L, A, B) =>
+    rgbToHex(oklabToLinear(L, A, B).map((c) => toGamma(clamp01(c)) * 255))
+
+const inGamut = (lin) => lin.every((c) => c >= -1e-4 && c <= 1 + 1e-4)
+
+// [lightness, chroma, hue in degrees]
+export const hexToOklch = (hex) => {
+    const [L, A, B] = hexToOklab(hex)
+    const hue = ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360
+    return [L, Math.hypot(A, B), hue]
+}
+
+// Shortest signed turn from one hue to another, in degrees
+export const hueTurn = (from, to) => ((to - from + 540) % 360) - 180
 
 // Shortest signed angular delta a->b (radians).
 const hueDelta = (a, b) => {
@@ -94,6 +108,28 @@ export const oklchPair = (base, lSpread, cSpread, hSpread = 0) => {
         inner: at(L - lSpread, Math.max(0, c - cSpread), h - dh),
         outer: at(L + lSpread, c + cSpread, h + dh),
     }
+}
+
+// Move a colour in OKLCH: add `dl` to lightness, scale chroma by `cScale`,
+// turn the hue by `dh` degrees. Chroma past sRGB is pulled in at the same
+// lightness and hue, so the result keeps its tone instead of clipping
+// channels. Returns hex.
+export const shiftOklch = (hex, { dl = 0, cScale = 1, dh = 0 }) => {
+    const [L0, A0, B0] = hexToOklab(hex)
+    const L = clamp01(L0 + dl)
+    const h = Math.atan2(B0, A0) + (dh * Math.PI) / 180
+    const lab = (c) => [L, c * Math.cos(h), c * Math.sin(h)]
+    let c = Math.hypot(A0, B0) * cScale
+    if (!inGamut(oklabToLinear(...lab(c)))) {
+        let lo = 0
+        for (let i = 0; i < 20; i++) {
+            const mid = (lo + c) / 2
+            if (inGamut(oklabToLinear(...lab(mid)))) lo = mid
+            else c = mid
+        }
+        c = lo
+    }
+    return oklabToHex(...lab(c))
 }
 
 // Decompose an inner/outer pair into base + symmetric OKLCH spreads, so the
