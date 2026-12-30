@@ -9,7 +9,7 @@
   },
   "homepage": ".",
   "dependencies": {
-    "@lisse/core": "0.7.3",
+    "@lisse/core": "0.7.4",
     "@tanstack/react-virtual": "^3.15.4",
     "calligraph": "^1.4.1",
     "clsx": "^2.1.1",
