@@ -488,10 +488,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lisse/core@npm:0.7.3":
-  version: 0.7.3
-  resolution: "@lisse/core@npm:0.7.3"
-  checksum: 10c0/b1a2a0c77d1db367a5f1a356ed65a91d2ffe03a7a8361f71985d2e6d921a228776f7c0350f0d5eb157ea6912049742d25d3acf920f24d0b8b0f3bad73a1d0edb
+"@lisse/core@npm:0.7.4":
+  version: 0.7.4
+  resolution: "@lisse/core@npm:0.7.4"
+  checksum: 10c0/5f8d2ad1f40943cea38e7265bd959c60c7ab9793ab1a8fe4ff7afff339d9efd12c73662379daac2b7700f59b26a179fceacc3d5908316d367d23535630f7bdbb
   languageName: node
   linkType: hard
 
@@ -3594,8 +3594,8 @@ __metadata:
   linkType: hard
 
 "markdown-to-jsx@npm:9":
-  version: 9.12.0
-  resolution: "markdown-to-jsx@npm:9.12.0"
+  version: 9.12.1
+  resolution: "markdown-to-jsx@npm:9.12.1"
   peerDependencies:
     react: ">= 16.0.0"
     solid-js: ">=1.0.0"
@@ -3609,7 +3609,7 @@ __metadata:
       optional: true
     vue:
       optional: true
-  checksum: 10c0/b5018bbcd6d1202bb22743189b08405a9c6b67f518925e5e8147a5315371441b7a82774f7c6745c61c9fb7b4503990a65a92d526bfa048fa784f2d3f93d2bebb
+  checksum: 10c0/1de76657bbb860c966712c9e3dabb84f4a925b7dbe3fc8324596bb42cc3bd1f8a70a0e8eaa7f6e512133a07d4523bd073edb74b69a50d0812d54d8396b23190f
   languageName: node
   linkType: hard
 
@@ -5434,7 +5434,7 @@ __metadata:
   resolution: "wallet_animations@workspace:."
   dependencies:
     "@babel/core": "npm:^8"
-    "@lisse/core": "npm:0.7.3"
+    "@lisse/core": "npm:0.7.4"
     "@relative-ci/agent": "npm:^4.3.1"
     "@resvg/resvg-js": "npm:^2.6.2"
     "@rolldown/plugin-babel": "npm:^0.3.2"
