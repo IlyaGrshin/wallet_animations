@@ -1,0 +1,18 @@
+// Change color rides the wrapper (Text [variant] inherits), per convention.
+.change {
+    &.up {
+        color: var(--text-confirm-color);
+    }
+
+    &.down {
+        color: var(--tg-theme-destructive-text-color);
+    }
+
+    // Yield to the skeleton's transparent-text redaction.
+    :global([data-skeleton]) & {
+        &.up,
+        &.down {
+            color: transparent;
+        }
+    }
+}
