@@ -53,7 +53,10 @@
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: transparent;
+    --glass-surface-filter: blur(12px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-rim: rgb(255 255 255 / 36%);
+    --glass-contour: rgb(0 0 0 / 9%);
+    --glass-contour-side: rgb(0 0 0 / 20%);
     --toast-background: rgb(45 45 45 / 0.8);
     --toast-text: #FFFFFF;
     --toast-link: #5AC8FA;
@@ -62,6 +65,27 @@
 body.material {
     --toast-background: rgb(40 48 57 / 0.92);
     --toast-link: #85CAFF;
+}
+
+/* Repeated on every scheme host: the rim and contour resolve where the shadow
+   is declared, so from :root alone a nested scheme would inherit the wrong ones. */
+:where(:root, [data-color-scheme]) {
+    /* Fitted against UIKit's regular glass on iOS 27: the filter is its colour
+       response over a backdrop, the shadows its lit edges and dark contour. In
+       dark the filter brightens before the blur on purpose: WebKit clamps
+       highlights only at a blur, and that clamp keeps the glass from washing out
+       over white. Desaturating first keeps the clamp from hitting one channel
+       alone and shifting the hue. Native glass mixes a sharp backdrop with a wide
+       haze; one 12px blur stands in for both and keeps text beneath unreadable. */
+    --glass-surface-shadow:
+        inset 0 1.5px 1px -1px var(--glass-rim),
+        inset 0 -1.5px 1px -1px var(--glass-rim),
+        inset 0 12px 6px -12px rgb(255 255 255 / 12%),
+        inset 0 -12px 6px -12px rgb(255 255 255 / 12%),
+        0 0 0 0.5px var(--glass-contour),
+        0.5px 0 0 0 var(--glass-contour-side),
+        -0.5px 0 0 0 var(--glass-contour-side),
+        0 8px 18px 0 rgb(0 0 0 / 2%);
 }
 
 /* The light-theme toast fill sits at section level on dark backgrounds, so dark
@@ -120,7 +144,10 @@ body.material[data-color-scheme="dark"] {
         --background-material-regular-color-2: rgba(0, 0, 0, 0);
         --background-material-regular-blend-mode-1: normal;
         --background-material-regular-blend-mode-2: normal;
-        --glass-tint-background: rgb(255 255 255 / 0.05);
+        --glass-surface-filter: saturate(0.64) brightness(1.1) blur(12px) contrast(0.68) brightness(0.91) saturate(2.84);
+        --glass-rim: rgb(255 255 255 / 26%);
+        --glass-contour: transparent;
+        --glass-contour-side: rgb(0 0 0 / 45%);
     }
 }
 
@@ -151,7 +178,10 @@ body.material[data-color-scheme="dark"] {
     --background-material-regular-color-2: rgb(255 255 255 / 0.6);
     --background-material-regular-blend-mode-1: plus-lighter;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: transparent;
+    --glass-surface-filter: blur(12px) contrast(0.31) brightness(1.52) saturate(1.96);
+    --glass-rim: rgb(255 255 255 / 36%);
+    --glass-contour: rgb(0 0 0 / 9%);
+    --glass-contour-side: rgb(0 0 0 / 20%);
 }
 
 :where([data-color-scheme="dark"]) {
@@ -181,7 +211,10 @@ body.material[data-color-scheme="dark"] {
     --background-material-regular-color-2: rgba(0, 0, 0, 0);
     --background-material-regular-blend-mode-1: normal;
     --background-material-regular-blend-mode-2: normal;
-    --glass-tint-background: rgb(255 255 255 / 0.05);
+    --glass-surface-filter: saturate(0.64) brightness(1.1) blur(12px) contrast(0.68) brightness(0.91) saturate(2.84);
+    --glass-rim: rgb(255 255 255 / 26%);
+    --glass-contour: transparent;
+    --glass-contour-side: rgb(0 0 0 / 45%);
 }
 
 html, body {

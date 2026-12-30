@@ -1,34 +1,24 @@
 import PropTypes from "prop-types"
 import cx from "clsx"
 import * as styles from "./GlassContainer.module.scss"
-import GlassBorder from "./GlassBorder"
 
 /**
- * Frosted-glass surface (background + shadow + a single GlassBorder). With
- * children it wraps them; with none it renders overlay layers meant to fill a
- * positioned parent. Do NOT wrap a scaling element — put backdrop-filter on the
- * scaled node itself (Safari drops the filter mid-animation).
+ * iOS 27 glass surface: a backdrop filter for the material and a shadow stack
+ * for the lit edges, contour and drop shadow. With children it wraps them; with
+ * none it renders the layer into a positioned parent. Tuned through the
+ * `--glass-surface-*` tokens. A host with filter, opacity, clip-path or mask
+ * blanks the backdrop. An element that scales takes the `glass` mixin instead.
  * @example
  * <GlassContainer className={styles.bar}>{children}</GlassContainer>
  */
 const GlassContainer = ({ children, className = "", style = {}, ...rest }) => {
-    // If no children, render as overlay only
-    if (!children) {
-        return (
-            <>
-                <div className={styles.glassBackground} aria-hidden="true" />
-                <div className={styles.glassShadow} aria-hidden="true" />
-                <GlassBorder />
-            </>
-        )
-    }
+    const glass = <div className={styles.glass} aria-hidden="true" />
 
-    // With children, render as wrapper
+    if (!children) return glass
+
     return (
         <div className={cx(styles.root, className)} style={style} {...rest}>
-            <div className={styles.glassBackground} aria-hidden="true" />
-            <div className={styles.glassShadow} aria-hidden="true" />
-            <GlassBorder />
+            {glass}
             {children}
         </div>
     )

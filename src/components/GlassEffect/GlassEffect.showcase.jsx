@@ -5,7 +5,7 @@ import SectionList from "../SectionList"
 import SectionHeader from "../SectionHeader"
 import Text from "../Text"
 import Image from "../Image"
-import GlassContainer, { GlassBorder } from "../GlassEffect"
+import GlassContainer from "../GlassEffect"
 
 import { BackButton } from "../../lib/twa"
 
@@ -16,7 +16,13 @@ const wide = (slot) => `${PICSUM}/1200/400?random=${slot}`
 const tall = (slot) => `${PICSUM}/800/1600?random=${slot}`
 
 const Backdrop = ({ src }) => (
-    <Image src={src} alt="" className={styles.backdrop} />
+    <Image
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={styles.backdrop}
+    />
 )
 
 Backdrop.propTypes = {
@@ -73,7 +79,7 @@ const GlassEffectShowcase = () => (
             <SectionList>
                 <Demo
                     title="Surface"
-                    footer="GlassContainer with children wraps them in a background, a shadow and a single rim."
+                    footer="GlassContainer with children wraps them in a glass surface."
                 >
                     <Stage src={wide(1)}>
                         <GlassContainer className={styles.panel}>
@@ -84,32 +90,12 @@ const GlassEffectShowcase = () => (
 
                 <Demo
                     title="Overlay"
-                    footer="Without children it renders the bare layers, which fill the nearest positioned parent."
+                    footer="Without children it renders the bare layer, which fills the nearest positioned parent."
                 >
                     <Stage src={wide(2)}>
                         <div className={styles.overlayHost}>
                             <GlassContainer />
                             <Label>Overlay</Label>
-                        </div>
-                    </Stage>
-                </Demo>
-
-                <Demo
-                    title="Rim"
-                    footer="A glass surface carries exactly one border. Pass muted inside an element that owns a backdrop-filter: the filter isolates blending, so the default overlay rim would turn into a stark white ring."
-                >
-                    <Stage src={wide(3)}>
-                        <div className={styles.rims}>
-                            <div className={`${styles.rim} ${styles.rimPlain}`}>
-                                <GlassBorder />
-                                <Label>Default</Label>
-                            </div>
-                            <div
-                                className={`${styles.rim} ${styles.rimFiltered}`}
-                            >
-                                <GlassBorder muted />
-                                <Label>Muted</Label>
-                            </div>
                         </div>
                     </Stage>
                 </Demo>

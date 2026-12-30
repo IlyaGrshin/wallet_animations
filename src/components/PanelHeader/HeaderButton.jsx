@@ -2,7 +2,6 @@ import PropTypes from "prop-types"
 import cx from "clsx"
 import * as m from "motion/react-m"
 
-import { GlassBorder } from "../GlassEffect"
 import Tappable from "../Tappable"
 import Text from "../Text"
 import { useSkin } from "../../hooks/DeviceProvider"
@@ -17,9 +16,7 @@ export const HEADER_BUTTON_VARIANTS = [
 ]
 
 // A glass action in the panel header: a text label (auto-sized pill) or an
-// icon (44x44 square). Glass lives on the element itself so the tap scale
-// can't make Safari drop the backdrop-filter mid-animation; the rim lives
-// inside it, so it must stay blend-free (GlassBorder's muted variant).
+// icon (44x44 square).
 const HeaderButton = ({
     children,
     onClick,
@@ -31,7 +28,6 @@ const HeaderButton = ({
 }) => {
     const { isApple } = useSkin()
     const isText = typeof children === "string"
-    const hasRim = isApple && (variant === "regular" || variant === "overlay")
     const className = cx(
         styles.button,
         styles[variant],
@@ -52,7 +48,6 @@ const HeaderButton = ({
 
     const content = (
         <>
-            {hasRim && <GlassBorder muted />}
             <span className={styles.content}>
                 {swap ? (
                     <span className={styles.swap}>
@@ -85,6 +80,7 @@ const HeaderButton = ({
             type="button"
             className={className}
             onClick={onClick}
+            {...(variant === "overlay" && { "data-color-scheme": "dark" })}
             {...rootProps}
             {...props}
         >

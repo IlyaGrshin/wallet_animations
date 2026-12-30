@@ -4,8 +4,6 @@ import { createPortal } from "react-dom"
 import * as m from "motion/react-m"
 import { AnimatePresence } from "motion/react"
 import { POPOVER_VARIANTS } from "../../utils/animations"
-import { GlassBorder } from "../GlassEffect"
-import { useSkin } from "../../hooks/DeviceProvider"
 import { usePaneBounds } from "../SplitView/context"
 import {
     focusTrigger,
@@ -29,7 +27,6 @@ import * as styles from "./DropdownMenu.module.scss"
  * <DropdownMenu items={["Newest", "Oldest", "Popular"]} trigger={<SortIcon />} />
  */
 const DropdownMenu = ({ items, trigger, onChange }) => {
-    const { isApple } = useSkin()
     const [isOpen, setIsOpen] = useState(false)
     const [selectedItem, setSelectedItem] = useState(items[0])
     const [activeIndex, setActiveIndex] = useState(-1)
@@ -200,7 +197,6 @@ const DropdownMenu = ({ items, trigger, onChange }) => {
                                     zIndex: 1000,
                                 }}
                             >
-                                {isApple && <GlassBorder muted />}
                                 {items.map((item, index) => (
                                     <MenuItem
                                         key={index}
